@@ -12,6 +12,9 @@ def login():
     usuario = request.form.get("usuario")
     senha = request.form.get("senha")
 
+    if usuario == "":
+        return "Preencha todos os campos!"
+
     # SUA VALIDAÇÃO AQUI
 
     return "Dados recebidos!"
