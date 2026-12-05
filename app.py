@@ -9,15 +9,13 @@ def inicio():
 @app.route("/login", methods=["POST"])
 def login():
 
-    usuario = request.form.get("usuario")
-    senha = request.form.get("senha")
+    usuario = request.form.get("usuario", "").strip()
+    senha = request.form.get("senha", "").strip()
 
-    if usuario and senha == "":
+    if not usuario or not senha:
         return "Preencha todos os campos!"
 
-    
-
-    return "Dados recebidos!"
+    return "Dados recebidos com sucesso!"
 
 if __name__ == "__main__":
     app.run(debug=True)
