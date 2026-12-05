@@ -1,10 +1,10 @@
-from flask import Flask, request, render_template
+from flask import Flask, request, send_file
 
 app = Flask(__name__)
 
 @app.route("/")
 def inicio():
-    return render_template("index.html")
+    return send_file("index.html")
 
 @app.route("/login", methods=["POST"])
 def login():
@@ -12,7 +12,7 @@ def login():
     usuario = request.form.get("usuario")
     senha = request.form.get("senha")
 
-    # ESCREVA SUA VALIDAÇÃO AQUI
+    # SUA VALIDAÇÃO AQUI
 
     return "Dados recebidos!"
 
